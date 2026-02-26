@@ -20,8 +20,12 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Frame {
+  private static final Logger LOG = LoggerFactory.getLogger(Frame.class);
+
   public static final Map<String, ByteBuffer> NO_PAYLOAD = Collections.emptyMap();
 
   public static Frame forRequest(
@@ -50,17 +54,19 @@ public class Frame {
       Map<String, ByteBuffer> customPayload,
       List<String> warnings,
       Message message) {
-    return new Frame(
-        protocolVersion,
-        false,
-        streamId,
-        false,
-        tracingId,
-        -1,
-        -1,
-        customPayload,
-        warnings,
-        message);
+    LOG.debug("Received Frame for Response with stream ID {}", streamId);
+    throw new UnsupportedOperationException("Not implemented yet");
+    //    return new Frame(
+    //        protocolVersion,
+    //        false,
+    //        streamId,
+    //        false,
+    //        tracingId,
+    //        -1,
+    //        -1,
+    //        customPayload,
+    //        warnings,
+    //        message);
   }
 
   public final int protocolVersion;

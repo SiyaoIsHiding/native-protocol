@@ -20,9 +20,13 @@ import com.datastax.oss.protocol.internal.PrimitiveCodec;
 import com.datastax.oss.protocol.internal.PrimitiveSizes;
 import com.datastax.oss.protocol.internal.ProtocolConstants;
 import com.datastax.oss.protocol.internal.response.Event;
+import com.sun.org.slf4j.internal.Logger;
+import com.sun.org.slf4j.internal.LoggerFactory;
 import java.net.InetSocketAddress;
 
 public class TopologyChangeEvent extends Event {
+
+  private static final Logger LOG = LoggerFactory.getLogger(TopologyChangeEvent.class);
 
   /** @see ProtocolConstants.TopologyChangeType */
   public final String changeType;
@@ -61,6 +65,7 @@ public class TopologyChangeEvent extends Event {
 
     @Override
     public <B> Message decode(B source, PrimitiveCodec<B> decoder) {
+      LOG.debug("Native Protocol TopologyChangeEvent SubCodec Decode");
       String changeType = decoder.readString(source);
       InetSocketAddress address = decoder.readInet(source);
       return new TopologyChangeEvent(changeType, address);
